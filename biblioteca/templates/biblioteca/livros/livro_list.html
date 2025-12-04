@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Livros</title>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-links">
+            <span style="color: #333; font-weight: bold; margin-right: 10px;">Minha Biblioteca</span>
+            <a href="{% url 'livro_list' %}">Livros</a>
+            <a href="{% url 'autor_list' %}">Autores</a>
+            <a href="{% url 'editora_list' %}">Editoras</a>
+        </div>
+
+        <div class="user-controls">
+            {% if user.is_authenticated %}
+                <span>Olá, <strong>{{ user.username }}</strong>!</span>
+                
+                <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Sair (Logout)</button>
+                </form>
+            {% else %}
+                <a href="{% url 'signin' %}">Entrar (Login)</a> | 
+                <a href="{% url 'signup' %}">Cadastrar (Sign Up)</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <h1>Lista de Livros</h1>
+
+    <p>
+        {% if perms.biblioteca.add_livro %}
+            <a href="{% url 'livro_create' %}">Novo Livro</a>
+        {% endif %}
+
+        {% if not user.is_authenticated %}
+            <small style="color: grey;">(Faça login para ver as opções)</small>
+        {% endif %}
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>ISBN</th>
+                <th>Publicação</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Editora</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+            <tr>
+                <td>{{ livro.titulo }}</td>
+                <td>{{ livro.isbn }}</td>
+                <td>{{ livro.publicacao }}</td>
+                <td>R$ {{ livro.preco }}</td>
+                <td>{{ livro.estoque }}</td>
+                
+                <td>{{ livro.editora.nome }}</td> 
+                
+                <td>
+                    {% if perms.biblioteca.change_livro %}
+                        <a href="{% url 'livro_update' livro.pk %}">Editar</a>
+                    {% endif %}
+
+                    {% if perms.biblioteca.change_livro and perms.biblioteca.delete_livro %} | {% endif %}
+
+                    {% if perms.biblioteca.delete_livro %}
+                        <a href="{% url 'livro_delete' livro.pk %}">Excluir</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Nenhum livro cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="pagination" style="margin-top: 20px; margin-bottom: 20px;">
+        <span class="step-links">
+            {% if livros.has_previous %}
+                <a href="?page=1">&laquo; Primeira</a>
+                <a href="?page={{ livros.previous_page_number }}">Anterior</a>
+            {% endif %}
+
+            <span class="current">
+                Página {{ livros.number }} de {{ livros.paginator.num_pages }}.
+            </span>
+
+            {% if livros.has_next %}
+                <a href="?page={{ livros.next_page_number }}">Próxima</a>
+                <a href="?page={{ livros.paginator.num_pages }}">Última &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+
+    <br>
+    <a href="{% url 'editora_list' %}">Voltar para a Lista de Editoras</a>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% if form.instance.pk %}
+    <h1>Editar Livro: {{ form.instance.titulo }}</h1>
+{% else %}
+    <h1>Novo Livro</h1>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    
+    {{ form.as_p }} 
+    
+    <button type="submit">Salvar</button>
+</form>
+
+<a href="{% url 'livro_list' %}">Voltar para a lista</a>

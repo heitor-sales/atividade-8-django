@@ -1,0 +1,29 @@
+<h1>Lista de Autores</h1>
+
+<a href="{% url 'autor_create' %}">Novo Autor</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for autor in autores %}
+        <tr>
+            <td>{{ autor.id }}</td>
+            <td>{{ autor.nome }}</td>
+            <td>
+                <a href="{% url 'autor_update' autor.pk %}">Editar</a> |
+                <a href="{% url 'autor_delete' autor.pk %}">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Nenhum autor cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

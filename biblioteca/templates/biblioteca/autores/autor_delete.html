@@ -1,0 +1,9 @@
+<h1>Excluir Autor</h1>
+
+<p>Tem certeza de que deseja excluir o autor: <strong>{{ autor.nome }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, Excluir</button>
+    <a href="{% url 'autor_list' %}">Não, Cancelar</a>
+</form>

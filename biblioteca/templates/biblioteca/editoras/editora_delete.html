@@ -1,0 +1,9 @@
+<h1>Excluir Editora</h1>
+
+<p>Tem certeza de que deseja excluir a editora: <strong>{{ editora.nome }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, Excluir</button>
+    <a href="{% url 'editora_list' %}">Não, Cancelar</a>
+</form>

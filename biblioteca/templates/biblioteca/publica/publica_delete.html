@@ -1,0 +1,13 @@
+<h1>Excluir Publicação</h1>
+
+<p>Tem certeza de que deseja excluir a publicação de:</p>
+<ul>
+    <li>Autor: <strong>{{ publicacao.autor.nome }}</strong></li>
+    <li>Livro: <strong>{{ publicacao.livro.titulo }}</strong></li>
+</ul>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, Excluir</button>
+    <a href="{% url 'publica_list' %}">Não, Cancelar</a>
+</form>

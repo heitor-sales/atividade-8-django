@@ -1,0 +1,32 @@
+<h1>Lista de Editoras</h1>
+
+<a href="{% url 'editora_create' %}">Nova Editora</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for editora in editoras %}
+        <tr>
+            <td>{{ editora.id }}</td>
+            <td>{{ editora.nome }}</td>
+            <td>
+                <a href="{% url 'editora_update' editora.pk %}">Editar</a> |
+                <a href="{% url 'editora_delete' editora.pk %}">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Nenhuma editora cadastrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{% url 'autor_list' %}">Voltar para a Lista de Autores</a>

@@ -1,0 +1,40 @@
+<h1>Relações de Publicação</h1>
+
+<a href="{% url 'publica_create' %}">Nova Publicação</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID da Relação</th>
+            <th>Autor</th>
+            <th>Livro (Título)</th>
+            <th>ISBN</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for relacao in publicacoes %}
+        <tr>
+            <td>{{ relacao.id }}</td>
+            
+            <td>{{ relacao.autor.nome }}</td>
+            
+            <td>{{ relacao.livro.titulo }}</td>
+            
+            <td>{{ relacao.livro.isbn }}</td>
+            
+            <td>
+                <a href="{% url 'publica_update' relacao.pk %}">Editar</a> |
+                <a href="{% url 'publica_delete' relacao.pk %}">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Nenhuma publicação cadastrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{% url 'livro_list' %}">Voltar para a Lista de Livros</a>
